@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hirelark research: a four minute survey on hiring</title>
+<meta name="description" content="Four minutes. Tell us what actually goes wrong in hiring today, as a hiring manager, a recruiter or a candidate. We will share what we learn with everyone who takes part.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Hirelark research: a four minute survey on hiring">
+<meta property="og:description" content="We are building something for hiring and we would rather start from what actually goes wrong today.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F766E'/%3E%3Cpath d='M9 20a7 7 0 1 1 7 5' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='22' cy='12' r='2.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAF7F2;--band:#F2EDE3;--card:#FFFFFF;--line:#E4DDD0;--text:#14201B;--muted:#4B5A53;--dim:#6B7A73;
+  --primary:#0F766E;--on-primary:#FFFFFF;--primary-hover:#0B5F58;--accent:#B45309;--mint:#E9F1EF;--err:#B91C1C;
+  --serif:'Noto Serif',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;
+  background-image:radial-gradient(900px 500px at 85% -5%,rgba(15,118,110,.13),transparent),radial-gradient(700px 400px at 0% 30%,rgba(180,83,9,.07),transparent);
+}
+.wrap{max-width:680px;margin:0 auto;padding:20px 20px 56px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand svg{display:block}
+.top a{font-size:13px;color:var(--muted);text-decoration:none}
+.top a:hover{color:var(--text)}
+.prog{margin:8px 0 26px}
+.prog .meta{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.fill{height:100%;background:var(--primary);width:0;transition:width .3s ease}
+h1{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.15;letter-spacing:-.01em;margin:0}
+h2{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.2;margin:0}
+.lead{font-size:16.5px;color:var(--muted);margin:14px 0 0}
+.note{font-size:12.5px;color:var(--dim);margin-top:16px;max-width:430px}
+.btn{background:var(--primary);color:var(--on-primary);border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(15,118,110,.25);transition:background .2s,transform .15s;font-family:inherit}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn2{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn2:hover{background:var(--band)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;font-size:15px;cursor:pointer;margin-top:10px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--primary)}
+.opt.sel{border-color:var(--primary);background:var(--mint)}
+.opt input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dim);flex:0 0 auto;margin:0;position:relative;cursor:pointer}
+.opt input:checked{border:4px solid var(--primary)}
+.opt:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);margin-top:12px}
+.q{font-weight:600;font-size:15px;line-height:1.35;margin:0}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.scale label{position:relative;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.scale span{display:grid;place-items:center;height:40px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);transition:background .15s,color .15s,border-color .15s}
+.scale label:hover span{border-color:var(--primary)}
+.scale input:checked + span{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.scale input:focus-visible + span{outline:2px solid var(--primary);outline-offset:2px}
+.anchors{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:8px}
+.choices{display:grid;gap:6px;margin-top:12px}
+.ch{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:14.5px;cursor:pointer;transition:border-color .15s,background .15s}
+.ch:hover{border-color:var(--primary)}
+.ch.sel{border-color:var(--primary);background:var(--mint)}
+.ch input{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--dim);flex:0 0 auto;margin:0;cursor:pointer}
+.ch input:checked{border:4px solid var(--primary)}
+.ch:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+label.fld{display:block;font-size:14px;font-weight:600;margin:18px 0 0}
+input.txt{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--card);font-size:15px;color:var(--text);font-family:inherit;margin-top:7px}
+input.txt:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(15,118,110,.25)}
+.hint{font-size:12.5px;color:var(--dim);margin-top:6px}
+.alert{color:var(--err);font-size:14px;margin-top:16px}
+.thanks{text-align:center;padding:26px 20px}
+.tick{width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:24px;margin:0 auto 16px}
+.thanks h2{margin:0}
+.thanks p{color:var(--muted);font-size:14.5px;margin:10px auto 0;max-width:400px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+footer a{color:var(--primary);text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:430px){
+  h1{font-size:29px}h2{font-size:22px}
+  .wrap{padding:14px 16px 44px}
+  .scale{gap:4px}
+  .scale span{height:36px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F766E"/><path d="M9 20a7 7 0 1 1 7 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="22" cy="12" r="2.6" fill="#FFFFFF"/></svg>
+      <span>Hirelark</span>
+    </div>
+    <a href="https://hirelark.in" rel="noopener">hirelark.in</a>
+  </header>
+  <div id="app"></div>
+  <footer>Hirelark research. Your answers shape what we build, and your email is only used to send you what we found.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SUPABASE_URL = "https://hfdvndxwcsiecbclcwof.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_rrZ9c1H33idJM1t0pBiLJA_3wjyfWII";
+
+  var ROLES = [
+    { id: "hiring_manager", label: "I hire for a company, as a hiring manager or founder." },
+    { id: "recruiter", label: "I recruit for clients or an agency." },
+    { id: "candidate", label: "I am looking for my next role." }
+  ];
+
+  var QUESTIONS = {
+    hiring_manager: [
+      { key: "hm_informed", kind: "rating", text: "How well you are kept informed without having to chase anyone." },
+      { key: "hm_flow", kind: "rating", text: "How smoothly candidates move from first contact to interview." },
+      { key: "hm_match", kind: "rating", text: "How closely the profiles you receive match the role you described." },
+      { key: "hm_time", kind: "rating", text: "How satisfied are you with the time hiring takes from your actual work." },
+      { key: "hm_reviewed", kind: "rating", text: "How confident you are that a rejected candidate was actually reviewed." },
+      { key: "hm_gap", kind: "choice", text: "The single biggest gap in your hiring today.", options: ["Too few qualified profiles", "Slow or unclear communication", "Weak screening", "Scheduling and coordination", "Offers falling through", "Cost per hire"] }
+    ],
+    recruiter: [
+      { key: "rec_feedback", kind: "choice", text: "How often do you get timely feedback from hiring managers?", options: ["Always", "Usually", "Sometimes", "Rarely", "Never"] },
+      { key: "rec_budget", kind: "choice", text: "How often is the budget you are given based on current market data?", options: ["Always market checked", "Sometimes", "Rarely", "The budget is not shared at all"] },
+      { key: "rec_pool", kind: "choice", text: "How accurate is the talent pool you are asked to source from?", options: ["Very accurate", "Mostly accurate", "Hit and miss", "Rarely relevant", "No pool is provided"] },
+      { key: "rec_time", kind: "choice", text: "What would give you back the most time each week?", options: ["Chasing feedback", "Screening unqualified profiles", "Scheduling", "Rewriting CVs", "Reporting to clients"] }
+    ],
+    candidate: [
+      { key: "cand_speed", kind: "choice", text: "How soon do you hear back after applying?", options: ["Within a day", "Within a week", "After several weeks", "Only if shortlisted", "Never"] },
+      { key: "cand_feedback", kind: "choice", text: "How useful is the feedback you get?", options: ["Specific and useful", "Generic", "A rejection with no reason", "No feedback at all"] },
+      { key: "cand_consider", kind: "choice", text: "If a role was not right for you, would you want your profile considered for a better match?", options: ["Yes automatically", "Yes if I am told", "No", "Not sure"] },
+      { key: "cand_blackhole", kind: "choice", text: "How often does an application feel like it disappears?", options: ["Always", "Often", "Sometimes", "Rarely", "Never"] },
+      { key: "cand_diff", kind: "choice", text: "What would make the biggest difference to you?", options: ["Knowing where I stand", "Feedback I can act on", "Being considered for other roles", "Faster decisions"] }
+    ]
+  };
+
+  var COMPANY = {
+    hiring_manager: { label: "Your company", placeholder: "Company name", required: true, hint: "So we know which side of hiring you are on." },
+    recruiter: { label: "Your company or agency", placeholder: "Company or agency name", required: true, hint: "So we know which side of hiring you are on." },
+    candidate: { label: "Current employer", placeholder: "Company name", required: false, hint: "Leave it blank if you would rather not say." }
+  };
+
+  var TOTAL_STEPS = 4;
+  var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+
+  var params = new URLSearchParams(location.search);
+  var rawSource = (params.get("src") || "").toLowerCase();
+  var SOURCE = /^[a-z0-9_-]{1,40}$/.test(rawSource) ? rawSource : "direct";
+
+  var state = { step: 0, role: null, answers: {}, email: "", company: "", error: "", sending: false, done: false };
+
+  var app = document.getElementById("app");
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") node.className = attrs[k];
+      else if (k === "text") node.textContent = attrs[k];
+      else if (k === "html") node.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), attrs[k]);
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function progress() {
+    var pct = (state.step / TOTAL_STEPS) * 100;
+    return el("div", { class: "prog" }, [
+      el("div", { class: "meta" }, [
+        el("span", { text: "Step " + (state.step + 1) + " of " + TOTAL_STEPS }),
+        el("span", { text: "Hirelark research" })
+      ]),
+      el("div", { class: "track" }, [el("div", { class: "fill", style: "width:" + pct + "%" })])
+    ]);
+  }
+
+  function questionsFor() { return state.role ? QUESTIONS[state.role] : []; }
+  function missing() { return questionsFor().filter(function (q) { return state.answers[q.key] === undefined; }); }
+
+  function scrollToFirstUnanswered() {
+    var node = document.querySelector("[data-unanswered='true']");
+    if (node) node.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  function ratingCard(q) {
+    var cells = [];
+    for (var n = 1; n <= 10; n++) {
+      (function (v) {
+        var input = el("input", { type: "radio", name: q.key, value: String(v), "aria-label": q.text + " " + v + " out of 10" });
+        if (state.answers[q.key] === v) input.checked = true;
+        input.addEventListener("change", function () { state.answers[q.key] = v; state.error = ""; render(); });
+        cells.push(el("label", {}, [input, el("span", { text: String(v) })]));
+      })(n);
+    }
+    return el("div", { class: "card" }, [
+      el("p", { class: "q", text: q.text }),
+      el("div", { class: "scale" }, cells),
+      el("div", { class: "anchors" }, [el("span", { text: "1 not satisfied" }), el("span", { text: "10 satisfied" })])
+    ]);
+  }
+
+  function choiceCard(q) {
+    var rows = q.options.map(function (o) {
+      var input = el("input", { type: "radio", name: q.key, value: o });
+      if (state.answers[q.key] === o) input.checked = true;
+      input.addEventListener("change", function () { state.answers[q.key] = o; state.error = ""; render(); });
+      return el("label", { class: "ch" + (state.answers[q.key] === o ? " sel" : "") }, [input, el("span", { text: o })]);
+    });
+    return el("div", { class: "card" }, [el("p", { class: "q", text: q.text }), el("div", { class: "choices" }, rows)]);
+  }
+
+  function go(step) { state.step = step; state.error = ""; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+  function render() {
+    app.textContent = "";
+    if (state.done) {
+      app.appendChild(el("div", { class: "card thanks" }, [
+        el("div", { class: "tick", text: "\u2713" }),
+        el("h2", { text: "Thank you." }),
+        el("p", { text: "Your answers are in. We will email you what we found once the survey closes." })
+      ]));
+      return;
+    }
+
+    app.appendChild(progress());
+
+    if (state.step === 0) {
+      app.appendChild(el("h1", { text: "Four minutes." }));
+      app.appendChild(el("p", { class: "lead", text: "We are building something for hiring and we would rather start from what actually goes wrong today. We will share what we learn with everyone who takes part." }));
+      app.appendChild(el("div", { class: "row" }, [el("button", { class: "btn", type: "button", text: "Start", onclick: function () { go(1); } })]));
+      app.appendChild(el("p", { class: "note", text: "Your answers shape what we build. We ask for your email only to send you what we found." }));
+      return;
+    }
+
+    if (state.step === 1) {
+      app.appendChild(el("h2", { text: "Which of these is you?" }));
+      var list = el("div", { style: "margin-top:14px" });
+      ROLES.forEach(function (r) {
+        var input = el("input", { type: "radio", name: "role", value: r.id });
+        if (state.role === r.id) input.checked = true;
+        input.addEventListener("change", function () { state.role = r.id; state.answers = {}; state.error = ""; render(); });
+        list.appendChild(el("label", { class: "opt" + (state.role === r.id ? " sel" : "") }, [input, el("span", { text: r.label })]));
+      });
+      app.appendChild(list);
+      if (state.error) app.appendChild(el("p", { class: "alert", role: "alert", text: state.error }));
+      app.appendChild(el("div", { class: "row" }, [
+        el("button", { class: "btn2", type: "button", text: "Back", onclick: function () { go(0); } }),
+        el("button", { class: "btn", type: "button", text: "Continue", onclick: function () {
+          if (!state.role) { state.error = "Choose one to continue."; render(); return; }
+          go(2);
+        } })
+      ]));
+      return;
+    }
+
+    if (state.step === 2) {
+      app.appendChild(el("h2", { text: "A few questions about how hiring works for you." }));
+      var hasRating = questionsFor().some(function (q) { return q.kind === "rating"; });
+      app.appendChild(el("p", { class: "lead", style: "font-size:14px;margin-top:8px", text: hasRating ? "Rate each from 1 to 10, where 1 is not satisfied and 10 is satisfied." : "Pick the answer closest to your experience." }));
+      questionsFor().forEach(function (q) {
+        var card = q.kind === "rating" ? ratingCard(q) : choiceCard(q);
+        card.setAttribute("data-unanswered", state.answers[q.key] === undefined ? "true" : "false");
+        app.appendChild(card);
+      });
+      if (state.error) app.appendChild(el("p", { class: "alert", role: "alert", text: state.error }));
+      app.appendChild(el("div", { class: "row" }, [
+        el("button", { class: "btn2", type: "button", text: "Back", onclick: function () { go(1); } }),
+        el("button", { class: "btn", type: "button", text: "Continue", onclick: function () {
+          var left = missing();
+          if (left.length > 0) { state.error = "Please answer every question. " + left.length + " left."; render(); scrollToFirstUnanswered(); return; }
+          go(3);
+        } })
+      ]));
+      return;
+    }
+
+    if (state.step === 3) {
+      var co = COMPANY[state.role];
+      app.appendChild(el("h2", { text: "Last step." }));
+      app.appendChild(el("p", { class: "lead", text: "We use your answers to decide what we build. Your email is only used to send you what we found." }));
+
+      var emailLabel = el("label", { class: "fld", for: "email", text: "Email" });
+      var emailInput = el("input", { class: "txt", id: "email", type: "email", inputmode: "email", autocomplete: "email", placeholder: "you@company.com", required: "required" });
+      emailInput.value = state.email;
+      emailInput.addEventListener("input", function () { state.email = emailInput.value; });
+      var emailHint = el("p", { class: "hint", text: "Required, so we can send you what we found." });
+
+      var coLabel = el("label", { class: "fld", for: "company", text: co.label });
+      var coInput = el("input", { class: "txt", id: "company", type: "text", autocomplete: "organization", placeholder: co.placeholder });
+      coInput.value = state.company;
+      coInput.addEventListener("input", function () { state.company = coInput.value; });
+      var coHint = el("p", { class: "hint", text: co.hint });
+
+      app.appendChild(emailLabel); app.appendChild(emailInput); app.appendChild(emailHint);
+      app.appendChild(coLabel); app.appendChild(coInput); app.appendChild(coHint);
+
+      if (state.error) app.appendChild(el("p", { class: "alert", role: "alert", text: state.error }));
+
+      var submitBtn = el("button", { class: "btn", type: "button", text: state.sending ? "Sending..." : "Submit my answers" });
+      if (state.sending) submitBtn.disabled = true;
+      submitBtn.addEventListener("click", submit);
+      app.appendChild(el("div", { class: "row" }, [submitBtn, el("button", { class: "btn2", type: "button", text: "Back", onclick: function () { go(2); } })]));
+      return;
+    }
+  }
+
+  function submit() {
+    if (state.sending) return;
+    var email = state.email.trim();
+    var company = state.company.trim();
+    var co = COMPANY[state.role];
+    if (!EMAIL_RE.test(email)) { state.error = "Enter a valid email address so we can send you what we found."; render(); var e = document.getElementById("email"); if (e) e.focus(); return; }
+    if (co.required && company === "") { state.error = "Enter " + (state.role === "recruiter" ? "your company or agency" : "your company") + "."; render(); var c = document.getElementById("company"); if (c) c.focus(); return; }
+    state.error = "";
+    state.sending = true;
+    render();
+
+    fetch(SUPABASE_URL + "/rest/v1/rpc/hiring_survey_submit", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_role: state.role, p_answers: state.answers, p_email: email, p_company: company, p_source: SOURCE })
+    }).then(function (res) {
+      if (res.ok) { state.sending = false; state.done = true; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        state.sending = false;
+        state.error = (body && body.message) ? String(body.message) : "That did not go through. Please try again.";
+        render();
+      });
+    }).catch(function () {
+      state.sending = false;
+      state.error = "That did not go through. Check your connection and try again.";
+      render();
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
