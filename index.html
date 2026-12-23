@@ -95,25 +95,25 @@ h2{font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);line-height:1.18;le
 
   var QUESTIONS = {
     hiring_manager: [
-      { key: "hm_informed", kind: "rating", text: "How well you are kept informed without having to chase anyone." },
-      { key: "hm_flow", kind: "rating", text: "How smoothly candidates move from first contact to interview." },
-      { key: "hm_match", kind: "rating", text: "How closely the profiles you receive match the role you described." },
-      { key: "hm_time", kind: "rating", text: "How satisfied are you with the time hiring takes from your actual work." },
-      { key: "hm_reviewed", kind: "rating", text: "How confident you are that a rejected candidate was actually reviewed." },
+      { key: "hm_informed", kind: "rating", text: "Receiving timely feedback from recruiters on the hiring progress." },
+      { key: "hm_flow", kind: "rating", text: "Candidate flow from the first contact to the interview." },
+      { key: "hm_match", kind: "rating", text: "Accuracy of the profiles shared against the role requirement." },
+      { key: "hm_time", kind: "rating", text: "Time the hiring process takes from your own working hours." },
+      { key: "hm_reviewed", kind: "rating", text: "Confidence that every rejected profile was actually reviewed." },
       { key: "hm_gap", kind: "choice", text: "The single biggest gap in your hiring today.", options: ["Too few qualified profiles", "Slow or unclear communication", "Weak screening", "Scheduling and coordination", "Offers falling through", "Cost per hire"] }
     ],
     recruiter: [
-      { key: "rec_feedback", kind: "choice", text: "How often do you get timely feedback from hiring managers?", options: ["Always", "Usually", "Sometimes", "Rarely", "Never"] },
-      { key: "rec_budget", kind: "choice", text: "How often is the budget you are given based on current market data?", options: ["Always market checked", "Sometimes", "Rarely", "The budget is not shared at all"] },
-      { key: "rec_pool", kind: "choice", text: "How accurate is the talent pool you are asked to source from?", options: ["Very accurate", "Mostly accurate", "Hit and miss", "Rarely relevant", "No pool is provided"] },
-      { key: "rec_time", kind: "choice", text: "What would give you back the most time each week?", options: ["Chasing feedback", "Screening unqualified profiles", "Scheduling", "Rewriting CVs", "Reporting to clients"] }
+      { key: "rec_feedback", kind: "rating", text: "Timely feedback received from the hiring manager on shortlisted profiles." },
+      { key: "rec_budget", kind: "rating", text: "Budget shared for the role based on current market data." },
+      { key: "rec_pool", kind: "rating", text: "Accuracy of the talent pool available to source from." },
+      { key: "rec_time", kind: "choice", text: "Time spent each week on work that is not sourcing.", options: ["Chasing feedback", "Screening unqualified profiles", "Scheduling", "Rewriting CVs", "Reporting to clients"] }
     ],
     candidate: [
-      { key: "cand_speed", kind: "choice", text: "How soon do you hear back after applying?", options: ["Within a day", "Within a week", "After several weeks", "Only if shortlisted", "Never"] },
-      { key: "cand_feedback", kind: "choice", text: "How useful is the feedback you get?", options: ["Specific and useful", "Generic", "A rejection with no reason", "No feedback at all"] },
-      { key: "cand_consider", kind: "choice", text: "If a role was not right for you, would you want your profile considered for a better match?", options: ["Yes automatically", "Yes if I am told", "No", "Not sure"] },
-      { key: "cand_blackhole", kind: "choice", text: "How often does an application feel like it disappears?", options: ["Always", "Often", "Sometimes", "Rarely", "Never"] },
-      { key: "cand_diff", kind: "choice", text: "What would make the biggest difference to you?", options: ["Knowing where I stand", "Feedback I can act on", "Being considered for other roles", "Faster decisions"] }
+      { key: "cand_speed", kind: "rating", text: "Timely updates received from the hiring team after applying." },
+      { key: "cand_feedback", kind: "rating", text: "Accuracy of the feedback received from the hiring team." },
+      { key: "cand_consider", kind: "rating", text: "Being considered for a matching role instead of being rejected outright." },
+      { key: "cand_blackhole", kind: "rating", text: "Knowing where the application stands instead of it disappearing." },
+      { key: "cand_diff", kind: "rating", text: "Speed of the decision, from application to answer." }
     ]
   };
 
@@ -244,7 +244,7 @@ h2{font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);line-height:1.18;le
         }
         body = h("div", {}, [
           h("div", { class: "scale", role: "radiogroup", "aria-label": q.text }, cells),
-          h("div", { class: "anchors" }, [h("span", { text: "1 not satisfied" }), h("span", { text: "10 satisfied" })])
+          h("div", { class: "anchors" }, [h("span", { text: "1 poor" }), h("span", { text: "10 excellent" })])
         ]);
       } else {
         var rows = q.options.map(function (o) {
@@ -259,7 +259,7 @@ h2{font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);line-height:1.18;le
         top((2 + state.qi) + " of " + totalSteps()),
         h("p", { class: "qn", text: "Question " + (state.qi + 1) + " of " + qs().length }),
         h("h2", { text: q.text }),
-        q.kind === "rating" ? h("p", { class: "hint", text: "1 not satisfied, 10 satisfied." }) : null,
+        q.kind === "rating" ? h("p", { class: "hint", text: "1 poor, 10 excellent." }) : null,
         body,
         h("button", { class: "back", type: "button", text: "\u2190 Back", onclick: back })
       ]);
