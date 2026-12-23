@@ -151,7 +151,7 @@ h2{font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);line-height:1.18;le
   function progress() {
     var pct;
     if (state.stage === "intro") pct = 0;
-    else if (state.stage === "role") pct = 100 / totalSteps();
+    else if (state.stage === "role") pct = 100 / (2 + (state.role ? qs().length : 5));
     else if (state.stage === "q") pct = (100 * (2 + state.qi)) / totalSteps();
     else pct = 100;
     barfill.style.width = Math.min(100, Math.round(pct)) + "%";
@@ -223,7 +223,7 @@ h2{font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);line-height:1.18;le
         return h("label", { class: "opt" + (state.role === r.id ? " on" : "") }, [input, h("span", { class: "dot" }), h("span", { text: r.label })]);
       });
       screen = h("div", { class: "screen" }, [
-        top("1 of " + totalSteps()),
+        top(""),
         h("h2", { text: "Which of these is you?" }),
         h("div", { class: "opts", role: "radiogroup", "aria-label": "Which of these is you?" }, opts),
         h("button", { class: "back", type: "button", text: "\u2190 Back", onclick: back })
