@@ -3,102 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hirelark research: a four minute survey on hiring</title>
+<title>Hirelark research: four minutes on hiring</title>
 <meta name="description" content="Four minutes. Tell us what actually goes wrong in hiring today, as a hiring manager, a recruiter or a candidate. We will share what we learn with everyone who takes part.">
-<meta name="robots" content="index,follow">
-<meta property="og:title" content="Hirelark research: a four minute survey on hiring">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:title" content="Hirelark research: four minutes on hiring">
 <meta property="og:description" content="We are building something for hiring and we would rather start from what actually goes wrong today.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F766E'/%3E%3Cpath d='M9 20a7 7 0 1 1 7 5' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='22' cy='12' r='2.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#FAF7F2;--band:#F2EDE3;--card:#FFFFFF;--line:#E4DDD0;--text:#14201B;--muted:#4B5A53;--dim:#6B7A73;
-  --primary:#0F766E;--on-primary:#FFFFFF;--primary-hover:#0B5F58;--accent:#B45309;--mint:#E9F1EF;--err:#B91C1C;
+  --bg:#FAF7F2;--card:#FFFFFF;--line:#E4DDD0;--text:#14201B;--muted:#4B5A53;--dim:#6B7A73;
+  --primary:#0F766E;--primary-hover:#0B5F58;--on-primary:#FFFFFF;--accent:#B45309;--mint:#E9F1EF;--err:#B91C1C;
   --serif:'Noto Serif',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;
-  background-image:radial-gradient(900px 500px at 85% -5%,rgba(15,118,110,.13),transparent),radial-gradient(700px 400px at 0% 30%,rgba(180,83,9,.07),transparent);
-}
-.wrap{max-width:680px;margin:0 auto;padding:20px 20px 56px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:-.01em}
-.brand svg{display:block}
-.top a{font-size:13px;color:var(--muted);text-decoration:none}
-.top a:hover{color:var(--text)}
-.prog{margin:8px 0 26px}
-.prog .meta{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
-.fill{height:100%;background:var(--primary);width:0;transition:width .3s ease}
-h1{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.15;letter-spacing:-.01em;margin:0}
-h2{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.2;margin:0}
-.lead{font-size:16.5px;color:var(--muted);margin:14px 0 0}
-.note{font-size:12.5px;color:var(--dim);margin-top:16px;max-width:430px}
-.btn{background:var(--primary);color:var(--on-primary);border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(15,118,110,.25);transition:background .2s,transform .15s;font-family:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(760px 420px at 88% -8%,rgba(15,118,110,.14),transparent),radial-gradient(620px 360px at -10% 32%,rgba(180,83,9,.08),transparent);z-index:0}
+.bar{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(20,32,27,.07);z-index:10}
+.bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .45s cubic-bezier(.2,.7,.3,1)}
+main{position:relative;z-index:1;min-height:100dvh;max-width:560px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}
+.screen{animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.bar i{transition:none}*{scroll-behavior:auto}}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.mark{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:16px}
+.mark svg{display:block}
+.top .step{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(30px,9vw,40px);line-height:1.1;letter-spacing:-.015em;margin:0;font-weight:700}
+h2{font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);line-height:1.18;letter-spacing:-.01em;margin:0;font-weight:700}
+.lead{font-size:16.5px;color:var(--muted);margin:16px 0 0}
+.note{font-size:12.5px;color:var(--dim);margin:18px 0 0;max-width:420px}
+.bird{display:block;margin:0 0 18px;color:var(--primary);opacity:.9}
+.btn{display:block;width:100%;background:var(--primary);color:var(--on-primary);border:0;border-radius:14px;padding:17px 22px;font-size:16.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px rgba(15,118,110,.24);transition:background .2s,transform .12s}
 .btn:hover{background:var(--primary-hover)}
-.btn:active{transform:scale(.98)}
+.btn:active{transform:scale(.985)}
 .btn[disabled]{opacity:.6;cursor:wait}
-.btn2{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
-.btn2:hover{background:var(--band)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:26px}
-.opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;font-size:15px;cursor:pointer;margin-top:10px;transition:border-color .15s,background .15s}
+.act{margin-top:30px}
+.back{margin-top:22px;background:none;border:0;color:var(--dim);font-size:14px;font-family:inherit;cursor:pointer;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
+.back:hover{color:var(--text)}
+.opts{display:grid;gap:10px;margin-top:26px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:19px 18px;font-size:16.5px;cursor:pointer;transition:border-color .16s,background .16s,transform .12s}
+.opt:active{transform:scale(.99)}
 .opt:hover{border-color:var(--primary)}
-.opt.sel{border-color:var(--primary);background:var(--mint)}
-.opt input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dim);flex:0 0 auto;margin:0;position:relative;cursor:pointer}
-.opt input:checked{border:4px solid var(--primary)}
-.opt:focus-within{outline:2px solid var(--primary);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);margin-top:12px}
-.q{font-weight:600;font-size:15px;line-height:1.35;margin:0}
-.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.opt.on{border-color:var(--primary);background:var(--mint)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--dim);flex:0 0 auto;position:relative;transition:border .16s}
+.opt.on .dot{border:5px solid var(--primary)}
+.opt:focus-within{outline:2.5px solid var(--primary);outline-offset:3px}
+.qn{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 12px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:30px}
 .scale label{position:relative;cursor:pointer}
 .scale input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
-.scale span{display:grid;place-items:center;height:40px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);transition:background .15s,color .15s,border-color .15s}
-.scale label:hover span{border-color:var(--primary)}
-.scale input:checked + span{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.scale input:focus-visible + span{outline:2px solid var(--primary);outline-offset:2px}
-.anchors{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:8px}
-.choices{display:grid;gap:6px;margin-top:12px}
-.ch{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:14.5px;cursor:pointer;transition:border-color .15s,background .15s}
-.ch:hover{border-color:var(--primary)}
-.ch.sel{border-color:var(--primary);background:var(--mint)}
-.ch input{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--dim);flex:0 0 auto;margin:0;cursor:pointer}
-.ch input:checked{border:4px solid var(--primary)}
-.ch:focus-within{outline:2px solid var(--primary);outline-offset:2px}
-label.fld{display:block;font-size:14px;font-weight:600;margin:18px 0 0}
-input.txt{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--card);font-size:15px;color:var(--text);font-family:inherit;margin-top:7px}
-input.txt:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(15,118,110,.25)}
-.hint{font-size:12.5px;color:var(--dim);margin-top:6px}
-.alert{color:var(--err);font-size:14px;margin-top:16px}
-.thanks{text-align:center;padding:26px 20px}
-.tick{width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:24px;margin:0 auto 16px}
-.thanks h2{margin:0}
-.thanks p{color:var(--muted);font-size:14.5px;margin:10px auto 0;max-width:400px}
-footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
-footer a{color:var(--primary);text-decoration:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:430px){
-  h1{font-size:29px}h2{font-size:22px}
-  .wrap{padding:14px 16px 44px}
-  .scale{gap:4px}
-  .scale span{height:36px;font-size:13px}
-}
+.scale b{display:grid;place-items:center;height:58px;border:1.5px solid var(--line);border-radius:14px;font-size:18px;font-weight:600;color:var(--muted);background:var(--card);transition:background .16s,color .16s,border-color .16s,transform .12s}
+.scale label:hover b{border-color:var(--primary)}
+.scale input:checked + b{background:var(--primary);border-color:var(--primary);color:var(--on-primary);transform:scale(1.03)}
+.scale input:focus-visible + b{outline:2.5px solid var(--primary);outline-offset:3px}
+.anchors{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:12px}
+.fld{margin-top:22px}
+.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.fld input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--card);font-size:16.5px;color:var(--text);font-family:inherit}
+.fld input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(15,118,110,.22)}
+.hint{font-size:12.5px;color:var(--dim);margin:8px 0 0}
+.err{color:var(--err);font-size:14.5px;margin:18px 0 0}
+.done{text-align:center}
+.tick{width:58px;height:58px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:27px;margin:0 auto 20px;animation:pop .4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tick{animation:none}}
+.done p{color:var(--muted);font-size:15px;margin:14px auto 0;max-width:380px}
+.foot{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 22px calc(18px + env(safe-area-inset-bottom));font-size:11.5px;color:var(--dim);text-align:center}
+.foot a{color:var(--primary);text-decoration:none}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F766E"/><path d="M9 20a7 7 0 1 1 7 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="22" cy="12" r="2.6" fill="#FFFFFF"/></svg>
-      <span>Hirelark</span>
-    </div>
-    <a href="https://hirelark.in" rel="noopener">hirelark.in</a>
-  </header>
-  <div id="app"></div>
-  <footer>Hirelark research. Your answers shape what we build, and your email is only used to send you what we found.</footer>
-</div>
+<div class="bar"><i id="barfill"></i></div>
+<main id="app"></main>
+<div class="foot">Hirelark research · <a href="https://hirelark.in" rel="noopener">hirelark.in</a></div>
 
 <script>
 (function () {
@@ -143,191 +123,193 @@ footer a{color:var(--primary);text-decoration:none}
     candidate: { label: "Current employer", placeholder: "Company name", required: false, hint: "Leave it blank if you would rather not say." }
   };
 
-  var TOTAL_STEPS = 4;
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-
   var params = new URLSearchParams(location.search);
-  var rawSource = (params.get("src") || "").toLowerCase();
-  var SOURCE = /^[a-z0-9_-]{1,40}$/.test(rawSource) ? rawSource : "direct";
+  var rawSrc = (params.get("src") || "").toLowerCase();
+  var SOURCE = /^[a-z0-9_-]{1,40}$/.test(rawSrc) ? rawSrc : "direct";
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var state = { step: 0, role: null, answers: {}, email: "", company: "", error: "", sending: false, done: false };
-
+  var state = { stage: "intro", qi: 0, role: null, answers: {}, email: "", company: "", error: "", sending: false };
   var app = document.getElementById("app");
+  var barfill = document.getElementById("barfill");
 
-  function el(tag, attrs, children) {
-    var node = document.createElement(tag);
+  function h(tag, attrs, kids) {
+    var n = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
-      if (k === "class") node.className = attrs[k];
-      else if (k === "text") node.textContent = attrs[k];
-      else if (k === "html") node.innerHTML = attrs[k];
-      else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), attrs[k]);
-      else node.setAttribute(k, attrs[k]);
+      if (k === "class") n.className = attrs[k];
+      else if (k === "text") n.textContent = attrs[k];
+      else if (k === "html") n.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
     });
-    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
-    return node;
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
   }
+
+  function qs() { return state.role ? QUESTIONS[state.role] : []; }
+  function totalSteps() { return 2 + qs().length; }
 
   function progress() {
-    var pct = (state.step / TOTAL_STEPS) * 100;
-    return el("div", { class: "prog" }, [
-      el("div", { class: "meta" }, [
-        el("span", { text: "Step " + (state.step + 1) + " of " + TOTAL_STEPS }),
-        el("span", { text: "Hirelark research" })
-      ]),
-      el("div", { class: "track" }, [el("div", { class: "fill", style: "width:" + pct + "%" })])
-    ]);
+    var pct;
+    if (state.stage === "intro") pct = 0;
+    else if (state.stage === "role") pct = 100 / totalSteps();
+    else if (state.stage === "q") pct = (100 * (2 + state.qi)) / totalSteps();
+    else pct = 100;
+    barfill.style.width = Math.min(100, Math.round(pct)) + "%";
   }
 
-  function questionsFor() { return state.role ? QUESTIONS[state.role] : []; }
-  function missing() { return questionsFor().filter(function (q) { return state.answers[q.key] === undefined; }); }
-
-  function scrollToFirstUnanswered() {
-    var node = document.querySelector("[data-unanswered='true']");
-    if (node) node.scrollIntoView({ block: "center", behavior: "smooth" });
+  function go(stage, qi) {
+    state.stage = stage;
+    if (typeof qi === "number") state.qi = qi;
+    state.error = "";
+    render();
+    window.scrollTo(0, 0);
   }
 
-  function ratingCard(q) {
-    var cells = [];
-    for (var n = 1; n <= 10; n++) {
-      (function (v) {
-        var input = el("input", { type: "radio", name: q.key, value: String(v), "aria-label": q.text + " " + v + " out of 10" });
-        if (state.answers[q.key] === v) input.checked = true;
-        input.addEventListener("change", function () { state.answers[q.key] = v; state.error = ""; render(); });
-        cells.push(el("label", {}, [input, el("span", { text: String(v) })]));
-      })(n);
+  function advance() {
+    if (state.stage === "q") {
+      if (state.qi + 1 < qs().length) go("q", state.qi + 1);
+      else go("contact");
     }
-    return el("div", { class: "card" }, [
-      el("p", { class: "q", text: q.text }),
-      el("div", { class: "scale" }, cells),
-      el("div", { class: "anchors" }, [el("span", { text: "1 not satisfied" }), el("span", { text: "10 satisfied" })])
+  }
+
+  function mark(key, value) {
+    state.answers[key] = value;
+    state.error = "";
+    render();
+    if (!REDUCED) setTimeout(advance, 210); else advance();
+  }
+
+  function back() {
+    if (state.stage === "role") go("intro");
+    else if (state.stage === "q") { if (state.qi === 0) go("role"); else go("q", state.qi - 1); }
+    else if (state.stage === "contact") go("q", qs().length - 1);
+  }
+
+  function lark() {
+    return '<svg class="bird" width="92" height="52" viewBox="0 0 92 52" fill="none" aria-hidden="true">' +
+      '<path d="M4 34c12 1 20-4 27-12 3-4 6-6 10-6 4 0 6 3 8 7 3 6 7 9 12 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M49 34c8 2 16 0 23-6 3-3 6-4 9-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>' +
+      '<circle cx="66" cy="15" r="2" fill="currentColor" opacity=".8"/></svg>';
+  }
+
+  function top(label) {
+    return h("div", { class: "top" }, [
+      h("div", { class: "mark", html: '<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F766E"/><path d="M9 20a7 7 0 1 1 7 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="22" cy="12" r="2.6" fill="#FFFFFF"/></svg><span>Hirelark</span>' }),
+      label ? h("div", { class: "step", text: label }) : null
     ]);
   }
-
-  function choiceCard(q) {
-    var rows = q.options.map(function (o) {
-      var input = el("input", { type: "radio", name: q.key, value: o });
-      if (state.answers[q.key] === o) input.checked = true;
-      input.addEventListener("change", function () { state.answers[q.key] = o; state.error = ""; render(); });
-      return el("label", { class: "ch" + (state.answers[q.key] === o ? " sel" : "") }, [input, el("span", { text: o })]);
-    });
-    return el("div", { class: "card" }, [el("p", { class: "q", text: q.text }), el("div", { class: "choices" }, rows)]);
-  }
-
-  function go(step) { state.step = step; state.error = ""; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
   function render() {
+    progress();
     app.textContent = "";
-    if (state.done) {
-      app.appendChild(el("div", { class: "card thanks" }, [
-        el("div", { class: "tick", text: "\u2713" }),
-        el("h2", { text: "Thank you." }),
-        el("p", { text: "Your answers are in. We will email you what we found once the survey closes." })
-      ]));
-      return;
-    }
+    var screen;
 
-    app.appendChild(progress());
-
-    if (state.step === 0) {
-      app.appendChild(el("h1", { text: "Four minutes." }));
-      app.appendChild(el("p", { class: "lead", text: "We are building something for hiring and we would rather start from what actually goes wrong today. We will share what we learn with everyone who takes part." }));
-      app.appendChild(el("div", { class: "row" }, [el("button", { class: "btn", type: "button", text: "Start", onclick: function () { go(1); } })]));
-      app.appendChild(el("p", { class: "note", text: "Your answers shape what we build. We ask for your email only to send you what we found." }));
-      return;
-    }
-
-    if (state.step === 1) {
-      app.appendChild(el("h2", { text: "Which of these is you?" }));
-      var list = el("div", { style: "margin-top:14px" });
-      ROLES.forEach(function (r) {
-        var input = el("input", { type: "radio", name: "role", value: r.id });
+    if (state.stage === "intro") {
+      screen = h("div", { class: "screen" }, [
+        h("div", { html: lark() }),
+        h("h1", { text: "Four minutes." }),
+        h("p", { class: "lead", text: "We are building something for hiring and we would rather start from what actually goes wrong today. We will share what we learn with everyone who takes part." }),
+        h("div", { class: "act" }, [h("button", { class: "btn", type: "button", text: "Start", onclick: function () { go("role"); } })]),
+        h("p", { class: "note", text: "Your answers shape what we build. We ask for your email only to send you what we found." })
+      ]);
+    } else if (state.stage === "role") {
+      var opts = ROLES.map(function (r) {
+        var input = h("input", { type: "radio", name: "role", value: r.id });
         if (state.role === r.id) input.checked = true;
-        input.addEventListener("change", function () { state.role = r.id; state.answers = {}; state.error = ""; render(); });
-        list.appendChild(el("label", { class: "opt" + (state.role === r.id ? " sel" : "") }, [input, el("span", { text: r.label })]));
+        input.addEventListener("change", function () {
+          if (state.role !== r.id) { state.role = r.id; state.answers = {}; state.qi = 0; }
+          render();
+          if (!REDUCED) setTimeout(function () { go("q", 0); }, 210); else go("q", 0);
+        });
+        return h("label", { class: "opt" + (state.role === r.id ? " on" : "") }, [input, h("span", { class: "dot" }), h("span", { text: r.label })]);
       });
-      app.appendChild(list);
-      if (state.error) app.appendChild(el("p", { class: "alert", role: "alert", text: state.error }));
-      app.appendChild(el("div", { class: "row" }, [
-        el("button", { class: "btn2", type: "button", text: "Back", onclick: function () { go(0); } }),
-        el("button", { class: "btn", type: "button", text: "Continue", onclick: function () {
-          if (!state.role) { state.error = "Choose one to continue."; render(); return; }
-          go(2);
-        } })
-      ]));
-      return;
-    }
-
-    if (state.step === 2) {
-      app.appendChild(el("h2", { text: "A few questions about how hiring works for you." }));
-      var hasRating = questionsFor().some(function (q) { return q.kind === "rating"; });
-      app.appendChild(el("p", { class: "lead", style: "font-size:14px;margin-top:8px", text: hasRating ? "Rate each from 1 to 10, where 1 is not satisfied and 10 is satisfied." : "Pick the answer closest to your experience." }));
-      questionsFor().forEach(function (q) {
-        var card = q.kind === "rating" ? ratingCard(q) : choiceCard(q);
-        card.setAttribute("data-unanswered", state.answers[q.key] === undefined ? "true" : "false");
-        app.appendChild(card);
-      });
-      if (state.error) app.appendChild(el("p", { class: "alert", role: "alert", text: state.error }));
-      app.appendChild(el("div", { class: "row" }, [
-        el("button", { class: "btn2", type: "button", text: "Back", onclick: function () { go(1); } }),
-        el("button", { class: "btn", type: "button", text: "Continue", onclick: function () {
-          var left = missing();
-          if (left.length > 0) { state.error = "Please answer every question. " + left.length + " left."; render(); scrollToFirstUnanswered(); return; }
-          go(3);
-        } })
-      ]));
-      return;
-    }
-
-    if (state.step === 3) {
+      screen = h("div", { class: "screen" }, [
+        top("1 of " + totalSteps()),
+        h("h2", { text: "Which of these is you?" }),
+        h("div", { class: "opts", role: "radiogroup", "aria-label": "Which of these is you?" }, opts),
+        h("button", { class: "back", type: "button", text: "\u2190 Back", onclick: back })
+      ]);
+    } else if (state.stage === "q") {
+      var q = qs()[state.qi];
+      var body;
+      if (q.kind === "rating") {
+        var cells = [];
+        for (var v = 1; v <= 10; v++) {
+          (function (val) {
+            var input = h("input", { type: "radio", name: q.key, value: String(val), "aria-label": q.text + " " + val + " out of 10" });
+            if (state.answers[q.key] === val) input.checked = true;
+            input.addEventListener("change", function () { mark(q.key, val); });
+            cells.push(h("label", {}, [input, h("b", { text: String(val) })]));
+          })(v);
+        }
+        body = h("div", {}, [
+          h("div", { class: "scale", role: "radiogroup", "aria-label": q.text }, cells),
+          h("div", { class: "anchors" }, [h("span", { text: "1 not satisfied" }), h("span", { text: "10 satisfied" })])
+        ]);
+      } else {
+        var rows = q.options.map(function (o) {
+          var input = h("input", { type: "radio", name: q.key, value: o });
+          if (state.answers[q.key] === o) input.checked = true;
+          input.addEventListener("change", function () { mark(q.key, o); });
+          return h("label", { class: "opt" + (state.answers[q.key] === o ? " on" : "") }, [input, h("span", { class: "dot" }), h("span", { text: o })]);
+        });
+        body = h("div", { class: "opts", role: "radiogroup", "aria-label": q.text }, rows);
+      }
+      screen = h("div", { class: "screen" }, [
+        top((2 + state.qi) + " of " + totalSteps()),
+        h("p", { class: "qn", text: "Question " + (state.qi + 1) + " of " + qs().length }),
+        h("h2", { text: q.text }),
+        q.kind === "rating" ? h("p", { class: "hint", text: "1 not satisfied, 10 satisfied." }) : null,
+        body,
+        h("button", { class: "back", type: "button", text: "\u2190 Back", onclick: back })
+      ]);
+    } else if (state.stage === "contact") {
       var co = COMPANY[state.role];
-      app.appendChild(el("h2", { text: "Last step." }));
-      app.appendChild(el("p", { class: "lead", text: "We use your answers to decide what we build. Your email is only used to send you what we found." }));
-
-      var emailLabel = el("label", { class: "fld", for: "email", text: "Email" });
-      var emailInput = el("input", { class: "txt", id: "email", type: "email", inputmode: "email", autocomplete: "email", placeholder: "you@company.com", required: "required" });
-      emailInput.value = state.email;
-      emailInput.addEventListener("input", function () { state.email = emailInput.value; });
-      var emailHint = el("p", { class: "hint", text: "Required, so we can send you what we found." });
-
-      var coLabel = el("label", { class: "fld", for: "company", text: co.label });
-      var coInput = el("input", { class: "txt", id: "company", type: "text", autocomplete: "organization", placeholder: co.placeholder });
-      coInput.value = state.company;
-      coInput.addEventListener("input", function () { state.company = coInput.value; });
-      var coHint = el("p", { class: "hint", text: co.hint });
-
-      app.appendChild(emailLabel); app.appendChild(emailInput); app.appendChild(emailHint);
-      app.appendChild(coLabel); app.appendChild(coInput); app.appendChild(coHint);
-
-      if (state.error) app.appendChild(el("p", { class: "alert", role: "alert", text: state.error }));
-
-      var submitBtn = el("button", { class: "btn", type: "button", text: state.sending ? "Sending..." : "Submit my answers" });
-      if (state.sending) submitBtn.disabled = true;
-      submitBtn.addEventListener("click", submit);
-      app.appendChild(el("div", { class: "row" }, [submitBtn, el("button", { class: "btn2", type: "button", text: "Back", onclick: function () { go(2); } })]));
-      return;
+      var email = h("input", { type: "email", id: "email", inputmode: "email", autocomplete: "email", placeholder: "you@company.com" });
+      email.value = state.email;
+      email.addEventListener("input", function () { state.email = email.value; });
+      var comp = h("input", { type: "text", id: "company", autocomplete: "organization", placeholder: co.placeholder });
+      comp.value = state.company;
+      comp.addEventListener("input", function () { state.company = comp.value; });
+      var submit = h("button", { class: "btn", type: "button", text: state.sending ? "Sending..." : "Submit my answers", onclick: send });
+      if (state.sending) submit.disabled = true;
+      screen = h("div", { class: "screen" }, [
+        top(totalSteps() + " of " + totalSteps()),
+        h("h2", { text: "Last step." }),
+        h("p", { class: "lead", text: "We use your answers to decide what we build. Your email is only used to send you what we found." }),
+        h("div", { class: "fld" }, [h("label", { for: "email", text: "Email" }), email, h("p", { class: "hint", text: "Required, so we can send you what we found." })]),
+        h("div", { class: "fld" }, [h("label", { for: "company", text: co.label }), comp, h("p", { class: "hint", text: co.hint })]),
+        state.error ? h("p", { class: "err", role: "alert", text: state.error }) : null,
+        h("div", { class: "act" }, [submit]),
+        h("button", { class: "back", type: "button", text: "\u2190 Back", onclick: back })
+      ]);
+    } else {
+      screen = h("div", { class: "screen done" }, [
+        h("div", { class: "tick", text: "\u2713" }),
+        h("h2", { text: "Thank you." }),
+        h("p", { text: "Your answers are in. We will email you what we found once the survey closes." })
+      ]);
     }
+
+    app.appendChild(screen);
   }
 
-  function submit() {
+  function send() {
     if (state.sending) return;
-    var email = state.email.trim();
-    var company = state.company.trim();
-    var co = COMPANY[state.role];
+    var email = state.email.trim(), company = state.company.trim(), co = COMPANY[state.role];
     if (!EMAIL_RE.test(email)) { state.error = "Enter a valid email address so we can send you what we found."; render(); var e = document.getElementById("email"); if (e) e.focus(); return; }
     if (co.required && company === "") { state.error = "Enter " + (state.role === "recruiter" ? "your company or agency" : "your company") + "."; render(); var c = document.getElementById("company"); if (c) c.focus(); return; }
-    state.error = "";
-    state.sending = true;
-    render();
-
+    state.error = ""; state.sending = true; render();
     fetch(SUPABASE_URL + "/rest/v1/rpc/hiring_survey_submit", {
       method: "POST",
       headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ p_role: state.role, p_answers: state.answers, p_email: email, p_company: company, p_source: SOURCE })
     }).then(function (res) {
-      if (res.ok) { state.sending = false; state.done = true; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      return res.json().catch(function () { return {}; }).then(function (body) {
+      if (res.ok) { state.sending = false; state.stage = "done"; render(); window.scrollTo(0, 0); return; }
+      return res.json().catch(function () { return {}; }).then(function (b) {
         state.sending = false;
-        state.error = (body && body.message) ? String(body.message) : "That did not go through. Please try again.";
+        state.error = (b && b.message) ? String(b.message) : "That did not go through. Please try again.";
         render();
       });
     }).catch(function () {

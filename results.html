@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survey results | Hirelark</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F766E'/%3E%3Cpath d='M9 20a7 7 0 1 1 7 5' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='22' cy='12' r='2.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#FAF7F2;--card:#FFFFFF;--line:#E4DDD0;--text:#14201B;--muted:#4B5A53;--dim:#6B7A73;--primary:#0F766E;--primary-hover:#0B5F58;--on-primary:#FFFFFF;--accent:#B45309;--mint:#E9F1EF;--err:#B91C1C;--serif:'Noto Serif',Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;background-image:radial-gradient(760px 420px at 88% -8%,rgba(15,118,110,.12),transparent)}
+.wrap{max-width:920px;margin:0 auto;padding:26px 20px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:17px}
+h1{font-family:var(--serif);font-size:clamp(26px,5vw,34px);margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05);margin-top:16px}
+.gate{max-width:420px;margin:8vh auto 0}
+.gate h1{font-size:26px}
+label{display:block;font-size:14px;font-weight:600;margin:18px 0 8px}
+input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--card);font-size:16px;font-family:inherit;color:var(--text)}
+input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(15,118,110,.2)}
+.btn{background:var(--primary);color:var(--on-primary);border:0;border-radius:12px;padding:14px 22px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:18px}
+.btn:hover{background:var(--primary-hover)}
+.btn2{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 18px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.err{color:var(--err);font-size:14px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:28px;font-family:var(--serif);line-height:1.1;margin-top:4px}
+.stat span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:700}
+h2{font-family:var(--serif);font-size:21px;margin:34px 0 0}
+h3{font-size:16px;margin:0}
+.qrow{margin-top:18px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.qhead b{font-size:15px;font-weight:600}
+.avg{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.bar{display:grid;grid-template-columns:34px 1fr 62px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:5px}
+.track{height:9px;background:#EFE9DE;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--primary);border-radius:99px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--mint);color:var(--primary);font-size:11.5px;font-weight:700}
+.empty{color:var(--dim);font-size:14px;margin-top:10px}
+details{margin-top:26px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.hint{font-size:12.5px;color:var(--dim);margin-top:8px}
+@media(max-width:520px){.bar{grid-template-columns:26px 1fr 54px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="mark"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F766E"/><path d="M9 20a7 7 0 1 1 7 5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="22" cy="12" r="2.6" fill="#FFFFFF"/></svg><span>Hirelark</span></div>
+    <a href="https://hirelark.in" style="font-size:13px;color:#6B7A73;text-decoration:none">hirelark.in</a>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SUPABASE_URL = "https://hfdvndxwcsiecbclcwof.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_rrZ9c1H33idJM1t0pBiLJA_3wjyfWII";
+  var KEY = "hirelark_survey_pass";
+
+  var ROLES = [
+    { id: "hiring_manager", short: "Hiring manager" },
+    { id: "recruiter", short: "Recruiter" },
+    { id: "candidate", short: "Candidate" }
+  ];
+
+  var QUESTIONS = {
+    hiring_manager: [
+      { key: "hm_informed", kind: "rating", text: "How well you are kept informed without having to chase anyone." },
+      { key: "hm_flow", kind: "rating", text: "How smoothly candidates move from first contact to interview." },
+      { key: "hm_match", kind: "rating", text: "How closely the profiles you receive match the role you described." },
+      { key: "hm_time", kind: "rating", text: "How satisfied are you with the time hiring takes from your actual work." },
+      { key: "hm_reviewed", kind: "rating", text: "How confident you are that a rejected candidate was actually reviewed." },
+      { key: "hm_gap", kind: "choice", text: "The single biggest gap in your hiring today.", options: ["Too few qualified profiles", "Slow or unclear communication", "Weak screening", "Scheduling and coordination", "Offers falling through", "Cost per hire"] }
+    ],
+    recruiter: [
+      { key: "rec_feedback", kind: "choice", text: "How often do you get timely feedback from hiring managers?", options: ["Always", "Usually", "Sometimes", "Rarely", "Never"] },
+      { key: "rec_budget", kind: "choice", text: "How often is the budget you are given based on current market data?", options: ["Always market checked", "Sometimes", "Rarely", "The budget is not shared at all"] },
+      { key: "rec_pool", kind: "choice", text: "How accurate is the talent pool you are asked to source from?", options: ["Very accurate", "Mostly accurate", "Hit and miss", "Rarely relevant", "No pool is provided"] },
+      { key: "rec_time", kind: "choice", text: "What would give you back the most time each week?", options: ["Chasing feedback", "Screening unqualified profiles", "Scheduling", "Rewriting CVs", "Reporting to clients"] }
+    ],
+    candidate: [
+      { key: "cand_speed", kind: "choice", text: "How soon do you hear back after applying?", options: ["Within a day", "Within a week", "After several weeks", "Only if shortlisted", "Never"] },
+      { key: "cand_feedback", kind: "choice", text: "How useful is the feedback you get?", options: ["Specific and useful", "Generic", "A rejection with no reason", "No feedback at all"] },
+      { key: "cand_consider", kind: "choice", text: "If a role was not right for you, would you want your profile considered for a better match?", options: ["Yes automatically", "Yes if I am told", "No", "Not sure"] },
+      { key: "cand_blackhole", kind: "choice", text: "How often does an application feel like it disappears?", options: ["Always", "Often", "Sometimes", "Rarely", "Never"] },
+      { key: "cand_diff", kind: "choice", text: "What would make the biggest difference to you?", options: ["Knowing where I stand", "Feedback I can act on", "Being considered for other roles", "Faster decisions"] }
+    ]
+  };
+
+  var app = document.getElementById("app");
+
+  function h(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "class") n.className = attrs[k];
+      else if (k === "text") n.textContent = attrs[k];
+      else if (k === "html") n.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  function fmt(ts) {
+    if (!ts) return "-";
+    var d = new Date(ts);
+    return d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
+  }
+
+  function roleName(id) { for (var i = 0; i < ROLES.length; i++) if (ROLES[i].id === id) return ROLES[i].short; return id; }
+
+  function gate(message) {
+    app.textContent = "";
+    var input = h("input", { type: "password", id: "code", autocomplete: "current-password", placeholder: "Passcode" });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(input.value); });
+    app.appendChild(h("div", { class: "gate" }, [
+      h("h1", { text: "Survey results" }),
+      h("p", { class: "sub", text: "Private. Enter the passcode to open the results." }),
+      h("div", { class: "card" }, [
+        h("label", { for: "code", text: "Passcode" }),
+        input,
+        h("div", { class: "row" }, [h("button", { class: "btn", type: "button", text: "Unlock", onclick: function () { unlock(input.value); } })]),
+        message ? h("p", { class: "err", role: "alert", text: message }) : null
+      ])
+    ]));
+    input.focus();
+  }
+
+  function unlock(code) {
+    if (!code) { gate("Enter the passcode."); return; }
+    fetch(SUPABASE_URL + "/rest/v1/rpc/hiring_survey_unlock", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_code: code })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res && res.ok) {
+        try { sessionStorage.setItem(KEY, code); } catch (e) {}
+        draw(res.data, code);
+      } else {
+        gate((res && res.error) ? res.error : "That passcode is not right.");
+      }
+    }).catch(function () { gate("Could not reach the server. Try again."); });
+  }
+
+  function bars(rows, of, labelFn) {
+    return rows.map(function (r) {
+      var pct = of > 0 ? Math.round((r.n / of) * 100) : 0;
+      return h("div", { class: "bar" }, [
+        h("span", { text: labelFn(r) }),
+        h("span", { class: "track" }, [h("i", { style: "width:" + pct + "%" })]),
+        h("span", { class: "n", text: r.n + " (" + pct + "%)" })
+      ]);
+    });
+  }
+
+  function draw(d, code) {
+    app.textContent = "";
+    var byRole = d.by_role || {};
+    var tally = d.tally || [];
+    var responses = d.responses || [];
+
+    app.appendChild(h("div", {}, [
+      h("h1", { text: "Survey results" }),
+      h("p", { class: "sub", text: d.total > 0 ? ("First answer " + fmt(d.first_at) + " · latest " + fmt(d.last_at)) : "No answers yet. This page fills as they arrive." })
+    ]));
+
+    var stats = [["Responses", d.total]].concat(ROLES.map(function (r) { return [r.short, byRole[r.id] || 0]; }));
+    app.appendChild(h("div", { class: "stats" }, stats.map(function (s) {
+      return h("div", { class: "stat" }, [h("span", { text: s[0] }), h("b", { text: String(s[1]) })]);
+    })));
+
+    ROLES.forEach(function (role) {
+      var count = byRole[role.id] || 0;
+      var section = h("div", {});
+      section.appendChild(h("h2", { text: role.short }));
+      if (!count) {
+        section.appendChild(h("p", { class: "empty", text: "No answers from this group yet." }));
+      } else {
+        QUESTIONS[role.id].forEach(function (q) {
+          var rows = tally.filter(function (t) { return t.role === role.id && t.question_key === q.key; });
+          var of = rows.reduce(function (s, t) { return s + t.n; }, 0);
+          var block = h("div", { class: "qrow" });
+          if (q.kind === "rating") {
+            var sum = rows.reduce(function (s, t) { return s + (t.rating || 0) * t.n; }, 0);
+            block.appendChild(h("div", { class: "qhead" }, [
+              h("b", { text: q.text }),
+              h("span", { class: "avg", text: "Average " + (of ? (sum / of).toFixed(1) : "-") + " / 10" })
+            ]));
+            var dist = [];
+            for (var v = 1; v <= 10; v++) {
+              var found = rows.filter(function (t) { return t.rating === v; })[0];
+              dist.push({ v: v, n: found ? found.n : 0 });
+            }
+            block.appendChild(h("div", {}, bars(dist, of, function (r) { return String(r.v); })));
+            block.appendChild(h("p", { class: "hint", text: "1 not satisfied · 10 satisfied" }));
+          } else {
+            block.appendChild(h("div", { class: "qhead" }, [h("b", { text: q.text }), h("span", { class: "avg", text: of + " answered" })]));
+            var opts = q.options.map(function (o) {
+              var found = rows.filter(function (t) { return t.choice === o; })[0];
+              return { label: o, n: found ? found.n : 0 };
+            });
+            block.appendChild(h("div", {}, bars(opts, of, function (r) { return r.label; })));
+          }
+          section.appendChild(block);
+        });
+      }
+      app.appendChild(section);
+    });
+
+    var table = h("table", {}, [
+      h("thead", {}, [h("tr", {}, [h("th", { text: "When" }), h("th", { text: "Role" }), h("th", { text: "Company" }), h("th", { text: "Email" }), h("th", { text: "From" })])]),
+      h("tbody", {}, responses.length ? responses.map(function (r) {
+        return h("tr", {}, [
+          h("td", { text: fmt(r.created_at) }),
+          h("td", {}, [h("span", { class: "pill", text: roleName(r.role) })]),
+          h("td", { text: r.company || "Not given" }),
+          h("td", { text: r.email }),
+          h("td", { text: r.source || "direct" })
+        ]);
+      }) : [h("tr", {}, [h("td", { colspan: "5", class: "empty", text: "Nobody has answered yet." })])])
+    ]);
+
+    app.appendChild(h("h2", { text: "Responses" }));
+    app.appendChild(h("div", { class: "card" }, [h("div", { style: "overflow-x:auto" }, [table])]));
+
+    var cur = h("input", { type: "password", placeholder: "Current passcode" });
+    var nw = h("input", { type: "password", placeholder: "New passcode (8 characters or more)" });
+    var nw2 = h("input", { type: "password", placeholder: "New passcode again" });
+    var msg = h("p", { class: "hint" });
+
+    function change() {
+      if (nw.value.length < 8) { msg.textContent = "Use at least eight characters."; return; }
+      if (nw.value !== nw2.value) { msg.textContent = "The two new passcodes do not match."; return; }
+      fetch(SUPABASE_URL + "/rest/v1/rpc/hiring_survey_change_passcode", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_current: cur.value || code, p_new: nw.value })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res && res.ok) {
+          try { sessionStorage.setItem(KEY, nw.value); } catch (e) {}
+          msg.textContent = "Passcode changed. Use the new one next time.";
+          cur.value = ""; nw.value = ""; nw2.value = "";
+        } else {
+          msg.textContent = (res && res.error) ? res.error : "Could not change the passcode.";
+        }
+      }).catch(function () { msg.textContent = "Could not reach the server."; });
+    }
+
+    app.appendChild(h("details", {}, [
+      h("summary", { text: "Change the passcode" }),
+      h("div", { class: "card" }, [
+        h("label", { text: "Current passcode" }), cur,
+        h("label", { text: "New passcode" }), nw,
+        h("label", { text: "New passcode again" }), nw2,
+        h("div", { class: "row" }, [
+          h("button", { class: "btn2", type: "button", text: "Change passcode", onclick: change }),
+          h("button", { class: "btn2", type: "button", text: "Lock this device", onclick: function () { try { sessionStorage.removeItem(KEY); } catch (e) {} gate(""); } })
+        ]),
+        msg
+      ])
+    ]));
+  }
+
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved) unlock(saved); else gate("");
+})();
+</script>
+</body>
+</html>
